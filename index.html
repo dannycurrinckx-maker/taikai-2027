@@ -26,8 +26,9 @@ nav a:hover{color:#fff}
 .hero img{width:100%;max-width:760px;height:auto;display:block;margin:0 auto 28px;box-shadow:0 8px 30px #2b0d3326}
 .hero .date{font-size:clamp(22px,4vw,32px);font-weight:700;margin:0}
 .hero .sub{color:var(--mute);margin:6px 0 26px}
-.btn{display:inline-block;background:var(--purple);color:#fff;text-decoration:none;padding:13px 26px;font:700 14px system-ui;letter-spacing:.07em;text-transform:uppercase;border-radius:2px;margin:4px}
+.btn{display:inline-block;background:var(--purple);color:#fff;text-decoration:none;padding:13px 26px;font:700 14px system-ui;letter-spacing:.07em;text-transform:uppercase;border-radius:2px;margin:4px;border:0;cursor:pointer}
 .btn.alt{background:none;color:var(--purple);border:2px solid var(--purple)}
+.btn[disabled]{background:#b9aec1;cursor:not-allowed}
 .facts{background:var(--deep);color:#fff}
 .facts .wrap{display:grid;gap:1px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));padding:0}
 .facts div{padding:22px 20px;background:#3a1344}
@@ -55,12 +56,21 @@ footer{background:var(--deep);color:#d9c6e0;text-align:center;padding:34px 20px;
 footer a{color:#fff}
 [data-l]{display:none}
 html[lang=nl] [data-l=nl],html[lang=en] [data-l=en]{display:revert}
+.modal{position:fixed;inset:0;background:#2b0d33cc;display:none;z-index:50;padding:16px}
+.modal.on{display:flex;align-items:center;justify-content:center}
+.modal .box{background:#fff;width:100%;max-width:820px;height:min(88vh,980px);display:flex;flex-direction:column;box-shadow:0 20px 60px #0007}
+.modal .top{display:flex;justify-content:space-between;align-items:center;background:var(--deep);color:#fff;padding:12px 16px}
+.modal .top b{font:700 14px system-ui;letter-spacing:.1em;text-transform:uppercase}
+.modal .top button{background:none;border:0;color:#fff;font-size:26px;line-height:1;cursor:pointer;padding:0 6px}
+.modal iframe{flex:1;width:100%;border:0}
+.modal .fall{padding:26px;text-align:center}
 </style>
 </head>
 <body id="top">
 <nav><div class="wrap">
  <div><a href="#top" style="margin-right:14px;vertical-align:middle"><img src="nav-logo.png" alt="Taikai 2027" width="34" height="34" style="border-radius:50%;vertical-align:middle"></a>
   <a href="#info">Info</a>
+  <a href="#inschrijven"><span data-l="nl">Inschrijven</span><span data-l="en">Register</span></a>
   <a href="#affiche"><span data-l="nl">Affiche</span><span data-l="en">Poster</span></a>
   <a href="#locatie"><span data-l="nl">Locatie</span><span data-l="en">Venue</span></a>
   <a href="#contact">Contact</a>
@@ -72,7 +82,8 @@ html[lang=nl] [data-l=nl],html[lang=en] [data-l=en]{display:revert}
  <img src="logo.jpg" alt="Taikai 2027 – Hei Jo Shin Dojo × Sai Shin Dojo – International Martial Arts Gathering">
  <p class="date"><span data-l="nl">4 – 6 juni 2027 · Beringen, België</span><span data-l="en">4 – 6 June 2027 · Beringen, Belgium</span></p>
  <p class="sub"><span data-l="nl">Twee dagen traditionele KoKoDo Jujutsu onder leiding van Soke Irie Yasuhiro</span><span data-l="en">Two days of traditional KoKoDo Jujutsu led by Soke Irie Yasuhiro</span></p>
- <a class="btn" href="mailto:info@heijoshin.be?subject=International%20Taikai%202027%20-%20hou%20me%20op%20de%20hoogte"><span data-l="nl">Hou me op de hoogte</span><span data-l="en">Keep me informed</span></a>
+ <button class="btn" id="heroBtn" type="button"><span data-l="nl">Inschrijven</span><span data-l="en">Register</span></button>
+ <a class="btn alt" href="mailto:info@heijoshin.be?subject=International%20Taikai%202027%20-%20hou%20me%20op%20de%20hoogte"><span data-l="nl">Hou me op de hoogte</span><span data-l="en">Keep me informed</span></a>
 </div></header>
 
 <div class="facts"><div class="wrap">
@@ -86,13 +97,44 @@ html[lang=nl] [data-l=nl],html[lang=en] [data-l=en]{display:revert}
  <video id="vid" autoplay muted loop controls playsinline preload="auto" poster="poster.jpg" style="width:100%;display:block;background:#000;box-shadow:0 8px 30px #2b0d3326"><source src="taikai-video.mp4" type="video/mp4"></video>
 </div></section>
 
-<section id="affiche" class="alt"><div class="wrap">
+<section id="inschrijven" class="alt"><div class="wrap">
+ <h2><span data-l="nl">Inschrijven</span><span data-l="en">Registration</span></h2>
+ <p class="lead"><span data-l="nl">Je schrijft in met het online formulier. Je krijgt daarna een bevestigingsmail met je bedrag en je mededeling voor de overschrijving. Je plaats staat vast zodra de betaling binnen is.</span><span data-l="en">You register with the online form. You will then receive a confirmation email with your amount and the reference for the bank transfer. Your place is confirmed once the payment has arrived.</span></p>
+
+ <div class="tw" style="margin-top:22px">
+ <table>
+  <tr>
+   <th><span data-l="nl">Ticket</span><span data-l="en">Ticket</span></th>
+   <th><span data-l="nl">Lid Dai Ko Kyu Shin Kai, tot 1 mei 2027</span><span data-l="en">Dai Ko Kyu Shin Kai member, until 1 May 2027</span></th>
+   <th><span data-l="nl">Extern, en iedereen na 1 mei 2027</span><span data-l="en">External, and everyone after 1 May 2027</span></th>
+  </tr>
+  <tr><td class="t"><span data-l="nl">Weekend</span><span data-l="en">Weekend</span><small><span data-l="nl">zaterdag en zondag</span><span data-l="en">Saturday and Sunday</span></small></td><td>€ 75</td><td>€ 90</td></tr>
+  <tr><td class="t"><span data-l="nl">Zaterdag</span><span data-l="en">Saturday</span><small>Day of the Masters</small></td><td>€ 50</td><td>€ 60</td></tr>
+  <tr><td class="t"><span data-l="nl">Zondag</span><span data-l="en">Sunday</span><small>International Kokodo Day</small></td><td>€ 40</td><td>€ 50</td></tr>
+  <tr><td class="t"><span data-l="nl">Jeugd</span><span data-l="en">Youth</span><small><span data-l="nl">t.e.m. 13 jaar op 5 juni 2027</span><span data-l="en">up to and including 13 years on 5 June 2027</span></small></td><td colspan="2"><span data-l="nl">Weekend € 30 · zaterdag € 25 · zondag € 20, het hele jaar door</span><span data-l="en">Weekend € 30 · Saturday € 25 · Sunday € 20, all year round</span></td></tr>
+ </table>
+ </div>
+
+ <div class="grid" style="margin-top:18px">
+  <div class="card"><small><span data-l="nl">Optie</span><span data-l="en">Option</span></small><h4><span data-l="nl">Lunch zondag</span><span data-l="en">Lunch Sunday</span></h4>€ 6 <span data-l="nl">· enkel zondag, zaterdag start om 13:00</span><span data-l="en">· Sunday only, Saturday starts at 13:00</span></div>
+  <div class="card"><small><span data-l="nl">Optie</span><span data-l="en">Option</span></small><h4><span data-l="nl">Feestavond</span><span data-l="en">Evening party</span></h4>€ 75 <span data-l="nl">· diner en feest op zaterdagavond</span><span data-l="en">· dinner and party on Saturday evening</span></div>
+  <div class="card"><small><span data-l="nl">Optie</span><span data-l="en">Option</span></small><h4><span data-l="nl">Shiatsu Seminar</span><span data-l="en">Shiatsu Seminar</span></h4>€ 30 <span data-l="nl">· vrijdag 4 juni, 30 plaatsen in twee groepen</span><span data-l="en">· Friday 4 June, 30 places in two groups</span></div>
+ </div>
+
+ <p style="margin-top:24px">
+  <button class="btn" id="openForm" type="button"><span data-l="nl">Inschrijvingsformulier openen</span><span data-l="en">Open the registration form</span></button>
+ </p>
+ <p class="note" id="nogDicht"><span data-l="nl">De inschrijvingen openen in januari 2027. Laat je e-mailadres achter via <a href="mailto:info@heijoshin.be">info@heijoshin.be</a> en je krijgt een bericht zodra het formulier openstaat.</span><span data-l="en">Registration opens in January 2027. Leave your email address at <a href="mailto:info@heijoshin.be">info@heijoshin.be</a> and we will let you know as soon as the form is open.</span></p>
+ <p style="font-size:15.5px;color:var(--mute)"><span data-l="nl">Wij gaan zorgvuldig om met je gegevens. Lees de <a href="privacy.html">privacyverklaring</a>.</span><span data-l="en">We handle your data with care. Read the <a href="privacy.html">privacy statement</a>.</span></p>
+</div></section>
+
+<section id="affiche"><div class="wrap">
  <h2><span data-l="nl">Affiche</span><span data-l="en">Poster</span></h2>
  <p class="lead"><span data-l="nl">Hang ze op in je dojo of stuur ze door naar je club. Klik op de affiche om ze te downloaden.</span><span data-l="en">Put it up in your dojo or send it to your club. Click the poster to download it.</span></p>
  <a href="affiche.jpg" download="International-Taikai-2027.jpg"><img class="poster" src="affiche.jpg" onerror="document.getElementById('affiche').style.display='none'" alt="International Taikai 2027 – Dai Ko Kyu Shin Kai – KoKoDo Ju Jutsu – 4 tot 6 juni 2027, Spectrum College Beringen, met Soke Irie als eregast en onder leiding van So Hanshi Ivo Belmans"></a>
 </div></section>
 
-<section id="info"><div class="wrap">
+<section id="info" class="alt"><div class="wrap">
  <h2><span data-l="nl">Het weekend in het kort</span><span data-l="en">The weekend at a glance</span></h2>
  <p class="lead" data-l="nl">De International Taikai 2027 wordt georganiseerd door Hei Jo Shin Dojo samen met Sai Shin Dojo. Twee dagen lang wordt Beringen een ontmoetingsplaats voor KoKoDo Jujutsu: vijf tatami naast elkaar, instructeurs uit verschillende landen en de aanwezigheid van Soke Irie Yasuhiro. Op vrijdagavond opent het weekend in alle rust met het Shiatsu Seminar.</p>
  <p class="lead" data-l="en">The International Taikai 2027 is organised by Hei Jo Shin Dojo together with Sai Shin Dojo. For two days Beringen becomes a meeting place for KoKoDo Jujutsu: five tatami side by side, instructors from many countries and the presence of Soke Irie Yasuhiro. On Friday evening the weekend opens quietly with the Shiatsu Seminar.</p>
@@ -101,26 +143,39 @@ html[lang=nl] [data-l=nl],html[lang=en] [data-l=en]{display:revert}
   <div class="card"><small><span data-l="nl">Zondag 6 juni</span><span data-l="en">Sunday 6 June</span></small><h4>International Kokodo Day</h4><span data-l="nl">De internationale familie van Dai Ko Kyu Shin Kai op één vloer, met internationale shihans op vijf matten.</span><span data-l="en">The international Dai Ko Kyu Shin Kai family on one floor, with international shihans on five mats.</span></div>
   <div class="card"><small><span data-l="nl">Vrijdag 4 juni</span><span data-l="en">Friday 4 June</span></small><h4>Shiatsu Seminar</h4><span data-l="nl">Een rustige opening van het weekend met Soke Irie. Kleine groep, locatie volgt.</span><span data-l="en">A quiet opening of the weekend with Soke Irie. Small group, venue to follow.</span></div>
  </div>
- <p style="margin-top:22px"><span data-l="nl">Registratie en praktische info volgen. Talen: Japans, Engels en Nederlands, met vertaling bij de ceremonies.</span><span data-l="en">Registration and practical information will follow. Languages: Japanese, English and Dutch, with translation at the ceremonies.</span></p>
+ <p style="margin-top:22px"><span data-l="nl">Talen: Japans, Engels en Nederlands, met vertaling bij de ceremonies.</span><span data-l="en">Languages: Japanese, English and Dutch, with translation at the ceremonies.</span></p>
 </div></section>
 
-<section id="locatie" class="alt"><div class="wrap">
+<section id="locatie"><div class="wrap">
  <h2><span data-l="nl">Locatie</span><span data-l="en">Venue</span></h2>
  <div class="grid">
   <div class="card"><small><span data-l="nl">Zaterdag &amp; zondag</span><span data-l="en">Saturday &amp; Sunday</span></small><h4>Sporthal Spectrum College</h4>Bogaarsveldstraat 13<br>3580 Beringen, België</div>
  </div>
 </div></section>
 
-<section id="contact"><div class="wrap">
- <h2><span data-l="nl">Registratie &amp; contact</span><span data-l="en">Registration &amp; contact</span></h2>
- <p><span data-l="nl"><b>De online registratie opent naar verwachting in het eerste kwartaal van 2027.</b> Wil je verwittigd worden zodra het programma en de tickets bekend zijn? Stuur een mailtje.</span><span data-l="en"><b>Online registration is expected to open in the first quarter of 2027.</b> Want to be notified when the programme and tickets are announced? Send us an email.</span></p>
+<section id="contact" class="alt"><div class="wrap">
+ <h2><span data-l="nl">Contact</span><span data-l="en">Contact</span></h2>
  <p><span data-l="nl">Georganiseerd door <b>Hei Jo Shin Dojo</b> (gastdojo, Beringen) en <b>Sai Shin Dojo</b> (mede-organisator), onder leiding van Soke Irie Yasuhiro, Dai Ko Kyu Shin Kai.</span><span data-l="en">Organised by <b>Hei Jo Shin Dojo</b> (host dojo, Beringen) and <b>Sai Shin Dojo</b> (co-organiser), under the leadership of Soke Irie Yasuhiro, Dai Ko Kyu Shin Kai.</span></p>
  <p><a href="mailto:info@heijoshin.be">info@heijoshin.be</a> · <a href="https://www.heijoshin.be">www.heijoshin.be</a></p>
 </div></section>
 
-<footer>International Taikai 2027 · Hei Jo Shin Dojo × Sai Shin Dojo · <a href="https://www.heijoshin.be">heijoshin.be</a></footer>
+<footer>International Taikai 2027 · Hei Jo Shin Dojo × Sai Shin Dojo · <a href="https://www.heijoshin.be">heijoshin.be</a> · <a href="privacy.html"><span data-l="nl">Privacyverklaring</span><span data-l="en">Privacy statement</span></a></footer>
+
+<div class="modal" id="formModal" role="dialog" aria-modal="true">
+ <div class="box">
+  <div class="top"><b><span data-l="nl">Inschrijving International Taikai 2027</span><span data-l="en">Registration International Taikai 2027</span></b><button type="button" id="closeForm" aria-label="Sluiten">&times;</button></div>
+  <iframe id="formFrame" title="Inschrijvingsformulier" src="about:blank" loading="lazy"></iframe>
+ </div>
+</div>
 
 <script>
+/* ===== INSTELLINGEN ===== */
+/* Plak hier de link van het Google Formulier (de "verzenden" link, niet de bewerklink). */
+var FORM_URL = "";
+/* Zet op true zodra de inschrijvingen open mogen. */
+var INSCHRIJVINGEN_OPEN = false;
+/* ======================== */
+
 var v=document.getElementById("vid");v.muted=true;var pp=v.play();if(pp&&pp.catch)pp.catch(function(){});
 function setLang(l){document.documentElement.lang=l;
  document.getElementById('bnl').classList.toggle('on',l==='nl');
@@ -129,6 +184,30 @@ function setLang(l){document.documentElement.lang=l;
 document.getElementById('bnl').onclick=()=>setLang('nl');
 document.getElementById('ben').onclick=()=>setLang('en');
 try{var s=localStorage.getItem('lang');if(s)setLang(s)}catch(e){}
+
+var modal=document.getElementById('formModal');
+var frame=document.getElementById('formFrame');
+var open1=document.getElementById('openForm');
+var open2=document.getElementById('heroBtn');
+var dicht=document.getElementById('nogDicht');
+var actief=(INSCHRIJVINGEN_OPEN && FORM_URL);
+
+if(actief){dicht.style.display='none';}
+else{open1.disabled=true;open2.disabled=true;}
+
+function toon(){
+ if(!actief)return;
+ if(frame.getAttribute('src')==='about:blank'){
+  frame.setAttribute('src', FORM_URL + (FORM_URL.indexOf('?')>-1?'&':'?') + 'embedded=true');
+ }
+ modal.classList.add('on');
+ document.body.style.overflow='hidden';
+}
+function sluit(){modal.classList.remove('on');document.body.style.overflow='';}
+open1.onclick=toon;open2.onclick=toon;
+document.getElementById('closeForm').onclick=sluit;
+modal.addEventListener('click',function(e){if(e.target===modal)sluit();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')sluit();});
 </script>
 </body>
 </html>
