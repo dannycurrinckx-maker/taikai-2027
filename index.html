@@ -89,6 +89,8 @@ html[lang=nl] [data-l=nl],html[lang=en] [data-l=en]{display:revert}
 .aftel{font:700 11px system-ui;letter-spacing:.09em;text-transform:uppercase;color:#e2c173;margin-right:14px;white-space:nowrap}
 .pnota{font-size:14.5px;color:var(--mute);background:var(--cream);border-left:3px solid var(--gold);padding:9px 13px;margin:0 0 4px}
 .plogo.leeg{cursor:default}
+#bezoekers{display:none;color:#b79bc4}
+#bezoekers.aan{display:inline}
 </style>
 </head>
 <body id="top">
@@ -184,7 +186,7 @@ html[lang=nl] [data-l=nl],html[lang=en] [data-l=en]{display:revert}
  <p><a href="mailto:info@heijoshin.be">info@heijoshin.be</a> · <a href="https://www.heijoshin.be">www.heijoshin.be</a></p>
 </div></section>
 
-<footer>International Taikai 2027 · Hei Jo Shin Dojo × Sai Shin Dojo · <a href="https://www.heijoshin.be">heijoshin.be</a> · <a href="privacy.html"><span data-l="nl">Privacyverklaring</span><span data-l="en">Privacy statement</span></a></footer>
+<footer>International Taikai 2027 · Hei Jo Shin Dojo × Sai Shin Dojo · <a href="https://www.heijoshin.be">heijoshin.be</a> · <a href="privacy.html"><span data-l="nl">Privacyverklaring</span><span data-l="en">Privacy statement</span></a><span id="bezoekers"></span></footer>
 
 <div class="modal" id="formModal" role="dialog" aria-modal="true">
  <div class="box">
@@ -358,6 +360,24 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')sluit();});
  }
  toon(); setInterval(toon,3600000);
 })();
+/* ===== BEZOEKERSTELLER ===== */
+(function(){
+ var el=document.getElementById('bezoekers'); if(!el)return;
+ fetch('https://taikai2027.goatcounter.com/counter/TOTAL.json')
+  .then(function(r){ return r.ok?r.json():null; })
+  .then(function(d){
+   if(!d)return;
+   var ruw=(d.count_unique!=null?d.count_unique:d.count);
+   var n=parseInt(String(ruw).replace(/[^0-9]/g,''),10);
+   if(!n||isNaN(n))return;
+   var nl=n.toLocaleString('nl-BE'), en=n.toLocaleString('en-GB');
+   el.innerHTML=' \u00b7 <span data-l="nl">'+nl+' bezoekers</span><span data-l="en">'+en+' visitors</span>';
+   el.className='aan';
+  })
+  .catch(function(){});
+})();
 </script>
+<script data-goatcounter="https://taikai2027.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
