@@ -86,6 +86,9 @@ html[lang=nl] [data-l=nl],html[lang=en] [data-l=en]{display:revert}
 .worden{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);padding:20px 22px;margin-top:6px}
 .worden b{display:block;font-size:18px;color:var(--deep);margin-bottom:6px}
 .worden p{margin:0 0 14px}
+.aftel{font:700 11px system-ui;letter-spacing:.09em;text-transform:uppercase;color:#e2c173;margin-right:14px;white-space:nowrap}
+.pnota{font-size:14.5px;color:var(--mute);background:var(--cream);border-left:3px solid var(--gold);padding:9px 13px;margin:0 0 4px}
+.plogo.leeg{cursor:default}
 </style>
 </head>
 <body id="top">
@@ -98,7 +101,7 @@ html[lang=nl] [data-l=nl],html[lang=en] [data-l=en]{display:revert}
   <a href="#partners">Partners</a>
   <a href="#contact">Contact</a>
  </div>
- <div class="lang"><button id="bnl" class="on">NL</button> <button id="ben">EN</button></div>
+ <div class="lang"><span class="aftel" id="aftel"></span><button id="bnl" class="on">NL</button> <button id="ben">EN</button></div>
 </div></nav>
 
 <header class="hero"><div class="wrap">
@@ -253,7 +256,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')sluit();});
  }
 
  function toon(ps){
-  if(!ps.length){ if(worden) worden.hidden=false; return; }
+  if(!ps.length){ if(worden) worden.hidden=false; if(demo) voorbeeld(); return; }
   var iets=false;
   NIVEAUS.forEach(function(n){
    var groep=schud(ps.filter(function(p){return (p.niveau||'').toLowerCase()===n[0];}));
@@ -278,11 +281,57 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')sluit();});
   });
   if(!iets&&worden){ worden.hidden=false; }
   else{ ['pklik1','pklik2'].forEach(function(id){var e=document.getElementById(id); if(e)e.hidden=false;}); }
+  kijk();
+ }
+
+ var demo=false;
+ function voorbeeld(){
+  var nota=document.createElement('p');
+  nota.className='pnota';
+  nota.innerHTML='<span data-l="nl">Voorbeeld. Zo komen de logo\u2019s van onze partners op deze pagina te staan.</span>'
+               +'<span data-l="en">Example. This is how our partners\u2019 logos will appear on this page.</span>';
+  lijst.appendChild(nota);
+  var sets=[['goud','Goudpartners','Gold partners',['voorbeeld-1.png','voorbeeld-2.png','voorbeeld-3.png']],
+            ['zilver','Zilverpartners','Silver partners',['voorbeeld-4.png','voorbeeld-5.png','voorbeeld-6.png','voorbeeld-7.png']]];
+  sets.forEach(function(set){
+   var t=document.createElement('p');
+   t.className='ptitel';
+   t.innerHTML='<span data-l="nl">'+set[1]+'</span><span data-l="en">'+set[2]+'</span>';
+   lijst.appendChild(t);
+   var g=document.createElement('div');
+   g.className='plogos '+set[0];
+   set[3].forEach(function(bestand,i){
+    var k=document.createElement('div');
+    k.className='plogo leeg reveal';
+    k.style.transitionDelay=(i*70)+'ms';
+    var img=document.createElement('img');
+    img.src=bestand; img.alt=''; img.loading='lazy';
+    k.appendChild(img);
+    g.appendChild(k);
+   });
+   lijst.appendChild(g);
+  });
+  if(strook){
+   var lab=strook.querySelector('small');
+   if(lab) lab.innerHTML='<span data-l="nl">Voorbeeld, hier komen de partners</span><span data-l="en">Example, partners will appear here</span>';
+   ['voorbeeld-1.png','voorbeeld-2.png','voorbeeld-3.png'].forEach(function(bestand){
+    var sp=document.createElement('span');
+    var img=document.createElement('img');
+    img.src=bestand; img.alt=''; img.loading='lazy';
+    sp.appendChild(img);
+    strooklogos.appendChild(sp);
+   });
+   strook.style.display='block';
+  }
+  kijk();
+ }
+
+ function kijk(){
   if('IntersectionObserver' in window){
    var ob=new IntersectionObserver(function(es){
     es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); ob.unobserve(e.target); } });
    },{threshold:0.15});
-   [].forEach.call(document.querySelectorAll('.reveal'),function(el){ob.observe(el);});
+   [].forEach.call(document.querySelectorAll('.reveal:not(.in)'),function(el){ob.observe(el);});
   }else{
    [].forEach.call(document.querySelectorAll('.reveal'),function(el){el.classList.add('in');});
   }
@@ -290,8 +339,24 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')sluit();});
 
  fetch('sponsors.json?v=' + Date.now())
   .then(function(r){return r.ok?r.json():null;})
-  .then(function(d){ toon((d&&d.partners)||[]); })
+  .then(function(d){ demo=!!(d&&d.voorbeeld); toon((d&&d.partners)||[]); })
   .catch(function(){ if(worden) worden.hidden=false; });
+})();
+/* ===== AFTELLING ===== */
+(function(){
+ var el=document.getElementById('aftel'); if(!el)return;
+ var start=new Date('2027-06-04T09:00:00+02:00');
+ var eind=new Date('2027-06-07T00:00:00+02:00');
+ function toon(){
+  var nu=new Date();
+  if(nu>=eind){el.textContent='';return;}
+  if(nu>=start){el.innerHTML='<span data-l="nl">het is zover</span><span data-l="en">it is happening</span>';return;}
+  var d=Math.ceil((start-nu)/86400000);
+  var nl=(d===1)?'nog 1 dag':'nog '+d+' dagen';
+  var en=(d===1)?'1 day to go':d+' days to go';
+  el.innerHTML='<span data-l="nl">'+nl+'</span><span data-l="en">'+en+'</span>';
+ }
+ toon(); setInterval(toon,3600000);
 })();
 </script>
 </body>
