@@ -1,0 +1,10 @@
+{
+  "_leesmij": "Partners van de International Taikai 2027. Voeg een partner toe door een blok aan de lijst hieronder toe te voegen. niveau is goud, zilver of brons. logo is de bestandsnaam van het logo, dat naast deze pagina staat. link is de website van de partner. Laat de lijst leeg zolang er nog geen partners zijn, dan toont de site vanzelf het blok word partner.",
+  "_voorbeeld": {
+    "naam": "Naam van de zaak",
+    "niveau": "goud",
+    "logo": "partner-naamvandezaak.png",
+    "link": "https://www.naamvandezaak.be"
+  },
+  "partners": []
+}

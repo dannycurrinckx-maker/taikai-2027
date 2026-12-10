@@ -64,6 +64,28 @@ html[lang=nl] [data-l=nl],html[lang=en] [data-l=en]{display:revert}
 .modal .top button{background:none;border:0;color:#fff;font-size:26px;line-height:1;cursor:pointer;padding:0 6px}
 .modal iframe{flex:1;width:100%;border:0}
 .modal .fall{padding:26px;text-align:center}
+.steun{background:var(--cream);border-bottom:1px solid var(--line);display:none}
+.steun .wrap{display:flex;align-items:center;justify-content:center;gap:14px 26px;flex-wrap:wrap;padding:15px 20px}
+.steun small{font:700 10px system-ui;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.steun a{display:inline-flex;align-items:center;justify-content:center;height:44px}
+.steun img{max-height:44px;max-width:150px;object-fit:contain}
+.ptitel{font:700 11px system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);margin:26px 0 11px}
+.plogos{display:grid;gap:14px}
+.plogos.goud{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.plogos.zilver{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
+.plogos.brons{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
+.plogo{background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:14px;text-decoration:none}
+.plogo:hover{box-shadow:0 6px 20px #2b0d331f}
+.plogos.goud .plogo{height:118px}
+.plogos.zilver .plogo{height:90px}
+.plogos.brons .plogo{height:72px}
+.plogo img{max-width:100%;max-height:100%;object-fit:contain}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+.worden{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);padding:20px 22px;margin-top:6px}
+.worden b{display:block;font-size:18px;color:var(--deep);margin-bottom:6px}
+.worden p{margin:0 0 14px}
 </style>
 </head>
 <body id="top">
@@ -73,6 +95,7 @@ html[lang=nl] [data-l=nl],html[lang=en] [data-l=en]{display:revert}
   <a href="#inschrijven"><span data-l="nl">Inschrijven</span><span data-l="en">Register</span></a>
   <a href="#affiche"><span data-l="nl">Affiche</span><span data-l="en">Poster</span></a>
   <a href="#locatie"><span data-l="nl">Locatie</span><span data-l="en">Venue</span></a>
+  <a href="#partners">Partners</a>
   <a href="#contact">Contact</a>
  </div>
  <div class="lang"><button id="bnl" class="on">NL</button> <button id="ben">EN</button></div>
@@ -91,6 +114,11 @@ html[lang=nl] [data-l=nl],html[lang=en] [data-l=en]{display:revert}
  <div><small>Tatami</small><b><span data-l="nl">5 matten</span><span data-l="en">5 mats</span></b></div>
  <div><small><span data-l="nl">Eregast</span><span data-l="en">Guest of honour</span></small><b>Soke Irie Yasuhiro</b></div>
  <div><small><span data-l="nl">Locatie</span><span data-l="en">Venue</span></small><b>Sporthal Spectrum College</b></div>
+</div></div>
+
+<div class="steun" id="steun"><div class="wrap">
+ <small><span data-l="nl">Mede mogelijk gemaakt door</span><span data-l="en">Made possible by</span></small>
+ <span id="steunlogos"></span>
 </div></div>
 
 <section style="padding:44px 0 0"><div class="wrap">
@@ -134,7 +162,20 @@ html[lang=nl] [data-l=nl],html[lang=en] [data-l=en]{display:revert}
  </div>
 </div></section>
 
-<section id="contact" class="alt"><div class="wrap">
+<section id="partners" class="alt"><div class="wrap">
+ <h2><span data-l="nl">Partners</span><span data-l="en">Partners</span></h2>
+ <p class="lead"><span data-l="nl">De International Taikai 2027 bestaat dankzij vrijwilligers die hun weekend geven en dankzij partners die mee mogelijk maken dat de deelnemersprijs betaalbaar blijft.<span id="pklik1" hidden> Klik op een logo om naar hun zaak te gaan.</span></span><span data-l="en">The International Taikai 2027 exists thanks to volunteers who give up their weekend and thanks to partners who help keep the entry fee affordable.<span id="pklik2" hidden> Click a logo to visit their business.</span></span></p>
+ <div id="plijst"></div>
+ <div class="worden" id="pworden" hidden>
+  <b><span data-l="nl">Word partner van de International Taikai 2027</span><span data-l="en">Become a partner of the International Taikai 2027</span></b>
+  <p><span data-l="nl">Honderdvijftig budoka uit Belgi&euml;, de buurlanden en Japan zijn een heel weekend in Beringen. Je logo komt in het Event Book dat elke deelnemer meekrijgt, op de partnerwand in de zaal en hier op deze pagina, met een link naar je eigen zaak. Er zijn drie formules, en steun in natura kan ook.</span><span data-l="en">A hundred and fifty budoka from Belgium, the neighbouring countries and Japan spend a full weekend in Beringen. Your logo goes into the Event Book that every participant receives, onto the partner wall in the hall and onto this page, with a link to your own business. There are three levels, and support in kind is welcome too.</span></p>
+  <a class="btn" href="partnerdossier.pdf" target="_blank" rel="noopener"><span data-l="nl">Partnerdossier bekijken</span><span data-l="en">View the partner dossier</span></a>
+  <a class="btn alt" href="mailto:info@heijoshin.be?subject=Partner%20International%20Taikai%202027"><span data-l="nl">Neem contact op</span><span data-l="en">Get in touch</span></a>
+ </div>
+ <p style="margin-top:20px;font-size:15.5px;color:var(--mute)"><span data-l="nl">Onze partners staan ook op de <a href="https://www.heijoshin.be/Sponsors/" target="_blank" rel="noopener">sponsorpagina van Hei Jo Shin Dojo</a>.</span><span data-l="en">Our partners are also listed on the <a href="https://www.heijoshin.be/Sponsors/" target="_blank" rel="noopener">sponsor page of Hei Jo Shin Dojo</a>.</span></p>
+</div></section>
+
+<section id="contact"><div class="wrap">
  <h2><span data-l="nl">Contact</span><span data-l="en">Contact</span></h2>
  <p><span data-l="nl">Georganiseerd door <b>Hei Jo Shin Dojo</b> (gastdojo, Beringen) en <b>Sai Shin Dojo</b> (mede-organisator), onder leiding van Soke Irie Yasuhiro, Dai Ko Kyu Shin Kai.</span><span data-l="en">Organised by <b>Hei Jo Shin Dojo</b> (host dojo, Beringen) and <b>Sai Shin Dojo</b> (co-organiser), under the leadership of Soke Irie Yasuhiro, Dai Ko Kyu Shin Kai.</span></p>
  <p><a href="mailto:info@heijoshin.be">info@heijoshin.be</a> · <a href="https://www.heijoshin.be">www.heijoshin.be</a></p>
@@ -189,6 +230,69 @@ open1.onclick=toon;open2.onclick=toon;
 document.getElementById('closeForm').onclick=sluit;
 modal.addEventListener('click',function(e){if(e.target===modal)sluit();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')sluit();});
+/* ===== PARTNERS ===== */
+(function(){
+ var NIVEAUS=[['goud','Goudpartners','Gold partners'],
+              ['zilver','Zilverpartners','Silver partners'],
+              ['brons','Bronspartners','Bronze partners']];
+ var lijst=document.getElementById('plijst');
+ var worden=document.getElementById('pworden');
+ var strook=document.getElementById('steun');
+ var strooklogos=document.getElementById('steunlogos');
+
+ function schud(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+ function kaart(p,klasse){
+  var a=document.createElement('a');
+  if(klasse)a.className=klasse;
+  a.href=p.link||'#'; a.target='_blank'; a.rel='noopener';
+  var img=document.createElement('img');
+  img.src=p.logo; img.alt=p.naam||''; img.loading='lazy';
+  a.appendChild(img);
+  return a;
+ }
+
+ function toon(ps){
+  if(!ps.length){ if(worden) worden.hidden=false; return; }
+  var iets=false;
+  NIVEAUS.forEach(function(n){
+   var groep=schud(ps.filter(function(p){return (p.niveau||'').toLowerCase()===n[0];}));
+   if(!groep.length)return;
+   iets=true;
+   var t=document.createElement('p');
+   t.className='ptitel';
+   t.innerHTML='<span data-l="nl">'+n[1]+'</span><span data-l="en">'+n[2]+'</span>';
+   lijst.appendChild(t);
+   var g=document.createElement('div');
+   g.className='plogos '+n[0];
+   groep.forEach(function(p,i){
+    var k=kaart(p,'plogo reveal');
+    k.style.transitionDelay=(i*70)+'ms';
+    g.appendChild(k);
+   });
+   lijst.appendChild(g);
+   if(n[0]==='goud'&&strook){
+    groep.forEach(function(p){strooklogos.appendChild(kaart(p,''));});
+    strook.style.display='block';
+   }
+  });
+  if(!iets&&worden){ worden.hidden=false; }
+  else{ ['pklik1','pklik2'].forEach(function(id){var e=document.getElementById(id); if(e)e.hidden=false;}); }
+  if('IntersectionObserver' in window){
+   var ob=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); ob.unobserve(e.target); } });
+   },{threshold:0.15});
+   [].forEach.call(document.querySelectorAll('.reveal'),function(el){ob.observe(el);});
+  }else{
+   [].forEach.call(document.querySelectorAll('.reveal'),function(el){el.classList.add('in');});
+  }
+ }
+
+ fetch('sponsors.json?v=' + Date.now())
+  .then(function(r){return r.ok?r.json():null;})
+  .then(function(d){ toon((d&&d.partners)||[]); })
+  .catch(function(){ if(worden) worden.hidden=false; });
+})();
 </script>
 </body>
 </html>
