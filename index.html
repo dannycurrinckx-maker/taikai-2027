@@ -200,7 +200,8 @@ html[lang=nl] [data-l=nl],html[lang=en] [data-l=en]{display:revert}
 <script>
 /* ===== INSTELLINGEN ===== */
 /* De link van het Google Formulier. */
-var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSc1TFFBYnp6sYFmYSLPaRToSi5K4Q1W_C_BOgrdvlYlddrs0w/viewform";
+var FORM_URL_NL = "https://docs.google.com/forms/d/e/1FAIpQLSc1TFFBYnp6sYFmYSLPaRToSi5K4Q1W_C_BOgrdvlYlddrs0w/viewform";
+var FORM_URL_EN = "https://docs.google.com/forms/d/e/1FAIpQLSe5AbZ_t2ggosLY1ozeikKnN759R1t50aINfab0M2NvsFCjKA/viewform";
 /* Zet op true zodra de inschrijvingen open mogen. */
 var INSCHRIJVINGEN_OPEN = false;
 /* ======================== */
@@ -219,15 +220,17 @@ var frame=document.getElementById('formFrame');
 var open1=document.getElementById('openForm');
 var open2=document.getElementById('heroBtn');
 var dicht=document.getElementById('nogDicht');
-var actief=(INSCHRIJVINGEN_OPEN && FORM_URL);
+var actief=(INSCHRIJVINGEN_OPEN && FORM_URL_NL && FORM_URL_EN);
 
 if(actief){dicht.style.display='none';}
 else{open1.disabled=true;open2.disabled=true;}
 
 function toon(){
  if(!actief)return;
- if(frame.getAttribute('src')==='about:blank'){
-  frame.setAttribute('src', FORM_URL + (FORM_URL.indexOf('?')>-1?'&':'?') + 'embedded=true');
+ var url=(document.documentElement.lang==='en')?FORM_URL_EN:FORM_URL_NL;
+ var src=url + (url.indexOf('?')>-1?'&':'?') + 'embedded=true';
+ if(frame.getAttribute('src')!==src){
+  frame.setAttribute('src', src);
  }
  modal.classList.add('on');
  document.body.style.overflow='hidden';
